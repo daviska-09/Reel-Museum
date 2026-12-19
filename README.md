@@ -1,3 +1,1 @@
-# Welcome to your Lovable project
-
-TODO: Document your project here
+An infinite scroll digital archive of historical textiles and dress, aggregating open collection data from the Metropolitan Museum of Art, Cooper Hewitt, the Art Institute of Chicago and Europeana. Includes a curated archive of Irish lace. Built with React, Vite and TypeScript.
