@@ -12,6 +12,7 @@ const LANGUAGES: { code: Lang; name: string }[] = [
   { code: "en", name: "English" },
   { code: "fr", name: "Français" },
   { code: "nl", name: "Nederlands" },
+  { code: "es", name: "Español" },
 ];
 
 interface LanguageMenuProps {

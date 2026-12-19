@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { translations } from "@/i18n/translations";
 
-export type Lang = "en" | "fr" | "nl";
+export type Lang = "en" | "fr" | "nl" | "es";
 
 interface LanguageContextValue {
   lang: Lang;
@@ -16,7 +16,7 @@ const LanguageContext = createContext<LanguageContextValue>({
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [lang, setLang] = useState<Lang>(() => {
     const stored = localStorage.getItem("rm_lang");
-    return (stored === "fr" || stored === "nl") ? stored : "en";
+    return (stored === "fr" || stored === "nl" || stored === "es") ? stored : "en";
   });
 
   const handleSet = (l: Lang) => {

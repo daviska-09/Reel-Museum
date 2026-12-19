@@ -12,6 +12,7 @@ const LABELS: Record<Lang, { text: string; chars: number; width: string }> = {
   en: { text: "tap to explore the archive",     chars: 26, width: "calc(26ch + 1.2em)" },
   fr: { text: "touchez pour explorer l'archive", chars: 31, width: "calc(31ch + 1.5em)" },
   nl: { text: "tik om het archief te verkennen", chars: 31, width: "calc(31ch + 1.5em)" },
+  es: { text: "toca para explorar el archivo",   chars: 29, width: "calc(29ch + 1.4em)" },
 };
 
 const LandingOverlay = () => {

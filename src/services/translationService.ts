@@ -35,7 +35,7 @@ async function translateText(text: string, targetLang: Lang): Promise<string> {
 /**
  * Translates the human-readable fields of an artwork into the target language.
  * - For "en": translates all sources (handles non-English Europeana data)
- * - For "fr"/"nl": translates all sources (Met/AIC are English, Europeana may not be)
+ * - For "fr"/"nl"/"es": translates all sources (Met/AIC are English, Europeana may not be)
  * - Met and AIC with target "en" are skipped — they're already in English.
  * Falls back to the original value silently if translation fails.
  */

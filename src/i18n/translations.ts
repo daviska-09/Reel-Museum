@@ -189,5 +189,65 @@ const nl: typeof en = {
   },
 };
 
-export const translations: Record<Lang, typeof en> = { en, fr, nl };
+const es: typeof en = {
+  nav: {
+    mainArchive: "archivo principal",
+    laceArchive: "archivo de encaje",
+    explored: "explorado",
+    fieldNotes: "notas de campo",
+    reelLab: "reel lab",
+  },
+  gallery: {
+    subtitle: "cada objeto y cada hilo cuenta una historia.",
+    noResults: "aún no hay obras de estos orígenes.",
+    viewAll: "ver todas las obras",
+  },
+  lace: {
+    subtitle: "un archivo dedicado al encaje y al ganchillo a lo largo de la historia humana. estos son los hilos más delicados de la colección.",
+    allLace: "todo el encaje",
+    irishLace: "encaje irlandés",
+  },
+  saved: {
+    subtitle: "Tu registro de obras guardadas y enviadas",
+    empty: "aún no hay nada aquí.",
+    emptyHint: "explora la colección — guarda o envía obras para verlas aparecer aquí.",
+  },
+  explored: {
+    heading: "archivo explorado",
+    objectsOut: "objetos explorados de",
+    inMuseum: "en el Reel Museum",
+    detail: "a través de estos objetos vemos cómo se construye la civilización — no solo mediante la conquista y la industrialización, sino también mediante las fuerzas expresivas y culturales que hemos tejido en nuestras vidas.",
+    returnHint: "haz clic en la fusayola para volver al inicio",
+  },
+  journal: {
+    heading: "Notas de Campo",
+    emailUs: "Escríbenos:",
+  },
+  modal: {
+    saveToCollection: "guardar en la colección",
+    saved: "guardado",
+    copyLink: "copiar enlace",
+    dispatch: "enviar",
+    viewOn: "Ver en",
+    yourName: "tu nombre",
+    recipientPlaceholder: "destinatario@email.com",
+    send: "enviar",
+    addNote: "Añadir una nota...",
+    zoomHint: "desplaza o haz clic para ampliar · arrastra para mover · esc para cerrar",
+    date: "Fecha",
+    medium: "Técnica",
+    dimensions: "Dimensiones",
+    culture: "Cultura",
+    classification: "Clasificación",
+    department: "Departamento",
+    credit: "Crédito",
+    toastLinkCopied: "Enlace copiado al portapapeles",
+    toastCopyFail: "No se pudo copiar — copia la URL desde la barra de direcciones",
+    toastRemoved: "Eliminado de la colección",
+    toastSaved: "Guardado en la colección",
+    toastDispatched: "Envío listo",
+  },
+};
+
+export const translations: Record<Lang, typeof en> = { en, fr, nl, es };
 export type Translations = typeof en;
