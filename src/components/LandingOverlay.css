@@ -75,31 +75,20 @@
 
 #rm-lang-toggle button {
   font-family: var(--rm-font);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.3);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.2s ease;
-}
-
-#rm-lang-toggle button:hover {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-#rm-lang-toggle button.rm-lang-active {
-  color: rgba(255, 255, 255, 0.85);
 }
 
 /* ---------- Spindle whorl ---------- */
+/* The whorl image is used as a mask so it can be filled with the Reel Museum brand blue. */
+#rm-whorl-glow {
+  filter: drop-shadow(0 0 18px rgba(58, 172, 172, 0.35));
+}
+
 #rm-whorl {
   width: clamp(400px, 60vmin, 700px);
   height: clamp(400px, 60vmin, 700px);
-  object-fit: contain;
-  filter: brightness(0) invert(1)
-          drop-shadow(0 0 18px hsla(0, 0%, 100%, 0.25));
+  background-color: #3AACAC;
+  -webkit-mask: url("/whorl.png") center / contain no-repeat;
+  mask: url("/whorl.png") center / contain no-repeat;
   animation: rm-spin-idle var(--rm-duration-spin) linear infinite;
   transform-origin: center center;
   will-change: transform;

@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import "./LandingOverlay.css";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import LanguageMenu from "@/components/LanguageMenu";
 
 const SEEN_KEY = "reel_overlay_seen";
+
+// Links from Reel Lab add ?from=reel-lab so visitors land straight on the page they asked for.
+const cameFromReelLab = () => new URLSearchParams(window.location.search).get("from") === "reel-lab";
 
 const LABELS: Record<Lang, { text: string; chars: number; width: string }> = {
   en: { text: "tap to explore the archive",     chars: 26, width: "calc(26ch + 1.2em)" },
@@ -12,8 +16,8 @@ const LABELS: Record<Lang, { text: string; chars: number; width: string }> = {
 
 const LandingOverlay = () => {
   const [dissolve, setDissolve] = useState(false);
-  const [removed, setRemoved] = useState(() => !!sessionStorage.getItem(SEEN_KEY));
-  const { lang, setLang } = useLanguage();
+  const [removed, setRemoved] = useState(() => !!sessionStorage.getItem(SEEN_KEY) || cameFromReelLab());
+  const { lang } = useLanguage();
   const triggered = useRef(false);
 
   useEffect(() => {
@@ -69,12 +73,9 @@ const LandingOverlay = () => {
         >
           {text}
         </p>
-        <img
-          id="rm-whorl"
-          src="/whorl.png"
-          alt="Spindle whorl"
-          draggable={false}
-        />
+        <div id="rm-whorl-glow">
+          <div id="rm-whorl" role="img" aria-label="Spindle whorl" />
+        </div>
         <p id="rm-title">Reel Museum</p>
       </div>
 
@@ -83,15 +84,11 @@ const LandingOverlay = () => {
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
       >
-        {(["en", "fr", "nl"] as const).map((l) => (
-          <button
-            key={l}
-            className={lang === l ? "rm-lang-active" : ""}
-            onClick={() => setLang(l)}
-          >
-            {l.toUpperCase()}
-          </button>
-        ))}
+        <LanguageMenu
+          side="top"
+          triggerClassName="text-white/50 hover:text-white/85"
+          contentClassName="z-[10000]"
+        />
       </div>
     </div>
   );

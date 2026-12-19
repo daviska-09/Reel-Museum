@@ -1,10 +1,8 @@
 import { NavLink } from "react-router-dom";
-import { useLanguage, useT, type Lang } from "@/contexts/LanguageContext";
-
-const LANGS: Lang[] = ["en", "fr", "nl"];
+import { useT } from "@/contexts/LanguageContext";
+import LanguageMenu from "@/components/LanguageMenu";
 
 const Header = () => {
-  const { lang, setLang } = useLanguage();
   const t = useT();
 
   return (
@@ -50,19 +48,7 @@ const Header = () => {
             {t.nav.reelLab}
           </a>
         </nav>
-        <div className="flex items-center gap-3 text-xs tracking-widest">
-          {LANGS.map((l) => (
-            <button
-              key={l}
-              onClick={() => setLang(l)}
-              className={lang === l
-                ? "text-foreground font-medium"
-                : "text-muted-foreground hover:text-foreground transition-colors"}
-            >
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <LanguageMenu triggerClassName="text-muted-foreground hover:text-foreground" />
       </div>
     </header>
   );
