@@ -10,7 +10,7 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm">
       <div className="flex items-center justify-between px-6 md:px-10 py-3 md:py-5 overflow-x-hidden">
-        <nav className="flex items-center gap-4 md:gap-8 text-sm tracking-wide">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-x-8 text-sm tracking-wide">
           <NavLink
             to="/"
             className={({ isActive }) =>
@@ -43,6 +43,12 @@ const Header = () => {
           >
             {t.nav.fieldNotes}
           </NavLink>
+          <a
+            href="https://daviska-09.github.io/reel-lab/"
+            className="whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {t.nav.reelLab}
+          </a>
         </nav>
         <div className="flex items-center gap-3 text-xs tracking-widest">
           {LANGS.map((l) => (

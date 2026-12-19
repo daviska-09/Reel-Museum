@@ -7,6 +7,7 @@ const en = {
     laceArchive: "lace archive",
     explored: "explored",
     fieldNotes: "field notes",
+    reelLab: "reel lab",
   },
   // Gallery
   gallery: {
@@ -74,6 +75,7 @@ const fr: typeof en = {
     laceArchive: "archive de dentelle",
     explored: "explorée",
     fieldNotes: "notes de terrain",
+    reelLab: "reel lab",
   },
   gallery: {
     subtitle: "chaque objet et chaque fil raconte une histoire.",
@@ -133,6 +135,7 @@ const nl: typeof en = {
     laceArchive: "kantarchief",
     explored: "verkend",
     fieldNotes: "veldnotities",
+    reelLab: "reel lab",
   },
   gallery: {
     subtitle: "elk object en elke draad vertelt een verhaal.",
